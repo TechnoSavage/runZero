@@ -25,7 +25,6 @@ load('json', json_encode='encode', json_decode='decode')
 load('net', 'ip_address')
 load('time', 'parse_time')
 load('uuid', 'new_uuid')
-load('time', 'parse_time')
 
 def build_devices(assets, networkId):
     import_devices = []
@@ -103,10 +102,6 @@ def build_endpoints(assets, networkId):
             ImportAsset(
                 id=asset_id,
                 hostnames=[hostname],
-                model=model,
-                device_type=device_type,
-                os=os,
-                os_version=os_version,
                 networkInterfaces=[interface]
             )
         )
