@@ -102,7 +102,8 @@ def build_endpoints(assets, networkId):
             ImportAsset(
                 id=asset_id,
                 hostnames=[hostname],
-                networkInterfaces=[interface]
+                networkInterfaces=[interface],
+                customAttributes=custom_attributes
             )
         )
     return import_endpoints
@@ -154,8 +155,9 @@ def main(*args, **kwargs):
     
     # Format asset list for import into runZero
     import_devices = build_devices(devices, networkId)
-    import_endpoints = build_endpoints(endpoints, networkId)
-    import_devices.extend(import_endpoints)
+    if endpoints and type(endpoints) == list:
+        import_endpoints = build_endpoints(endpoints, networkId)
+        import_devices.extend(import_endpoints)
     if not import_devices:
         print('no assets')
         return None
